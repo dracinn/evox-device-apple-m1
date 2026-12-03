@@ -2,10 +2,12 @@
 <!--
   VINTF device manifest — J313 (Evolution X).
 
-  Declares the HAL interfaces this device provides. Version tags track the
-  pinned AOSP release; confirm levels when the AOSP branch is selected.
+  Declares the HAL interfaces this device provides. target-level is the
+  shipping FCM version: Android 17 (API 37) = FCM 202604. Required for
+  the kernel version check — without it libvintf defaults to level 1 and
+  no kernel requirement matches.
 -->
-<manifest version="1.0" type="device">
+<manifest version="1.0" type="device" target-level="202604">
     <!--
       Graphics stack HALs are declared by module VINTF fragments, not here:
         - android.hardware.graphics.composer3 IComposer/default (AIDL v4):

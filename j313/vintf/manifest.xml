@@ -106,12 +106,4 @@
             <instance>default</instance>
         </interface>
     </hal>
-
-    <!--
-      Kernel provided: Aurora linux @ cafee219, Makefile reports 7.3.0.
-      No target-level here: at manifest target-level 202604 the kernel
-      level must be implicit (assemble_vintf rejects an explicit one).
-      The 202604 matrix requires >= 6.18 — 7.3 satisfies it.
-    -->
-    <kernel version="7.3.0" />
 </manifest>

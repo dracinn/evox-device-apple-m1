@@ -27,3 +27,9 @@ PRODUCT_AAPT_PREF_CONFIG := xhdpi
 # framework compatibility matrix and VINTF target level.
 # Android 17 (android-17.0.0_r1 / lineage-24.0 / EvoX cnb) = API 37.
 PRODUCT_SHIPPING_API_LEVEL := 37
+
+# The vintf kernel check cannot compare our kernel: 7.3 is newer than any
+# mainline LTS the matrix knows (202604 requires >= 6.18, which we
+# satisfy), and non-mainline versions are unrepresentable in its LTS
+# lineage matching. goldfish/generic devices use the same escape hatch.
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false

@@ -44,7 +44,7 @@
     </hal>
     <hal format="aidl">
         <name>android.hardware.wifi</name>
-        <version>1</version>
+        <version>4</version>
         <interface>
             <name>IWifi</name>
             <instance>default</instance>
@@ -76,7 +76,7 @@
     </hal>
     <hal format="aidl">
         <name>android.hardware.thermal</name>
-        <version>2</version>
+        <version>3</version>
         <interface>
             <name>IThermal</name>
             <instance>default</instance>

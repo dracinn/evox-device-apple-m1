@@ -51,28 +51,22 @@ PRODUCT_PACKAGES += \
     libGLESv1_CM_angle \
     libGLESv2_angle
 
-# --- Audio HAL ----------------------------------------------------------
-# Android Audio AIDL HAL over ALSA + Aurora UCM profiles (asahi-audio,
-# alsa-ucm-conf-asahi). Includes speaker-protection routing — do not expose
-# raw ALSA devices directly.
-PRODUCT_PACKAGES += \
-    android.hardware.audio.service.aurora \
-    android.hardware.audio.effect-service.aurora
-
-# --- Connectivity -------------------------------------------------------
-PRODUCT_PACKAGES += \
-    android.hardware.wifi-service.aurora \
-    android.hardware.bluetooth-service.aurora
-
-# --- Power / health / thermal -------------------------------------------
-PRODUCT_PACKAGES += \
-    android.hardware.power-service.aurora \
-    android.hardware.health-service.aurora \
-    android.hardware.thermal-service.aurora
-
-# --- USB ----------------------------------------------------------------
-PRODUCT_PACKAGES += \
-    android.hardware.usb-service.aurora
+# --- HAL services ---------------------------------------------------------
+# The *-service.aurora HAL implementations do not exist yet — they are
+# bring-up work, not written software. Android 17 kati hard-fails on
+# non-existent PRODUCT_PACKAGES entries, so these stay commented until
+# each HAL is actually implemented (audio/wifi/bt/power/health/thermal/
+# usb). init.j313.rc service entries are harmless at build time and are
+# left for the same future work.
+# PRODUCT_PACKAGES += \
+#     android.hardware.audio.service.aurora \
+#     android.hardware.audio.effect-service.aurora \
+#     android.hardware.wifi-service.aurora \
+#     android.hardware.bluetooth-service.aurora \
+#     android.hardware.power-service.aurora \
+#     android.hardware.health-service.aurora \
+#     android.hardware.thermal-service.aurora \
+#     android.hardware.usb-service.aurora
 
 # --- Input --------------------------------------------------------------
 # "Apple SPI Keyboard"/"Apple SPI Touchpad" via evdev/EventHub.
@@ -104,6 +98,7 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.sf.lcd_density=220 \
     persist.sys.timezone=UTC
 
-# USB gadget configfs control (adb over FunctionFS)
-PRODUCT_PACKAGES += \
-    android.hardware.usb.gadget-service.aurora
+# USB gadget configfs control — same story as the other aurora HALs:
+# uncomment when android.hardware.usb.gadget-service.aurora is implemented.
+# PRODUCT_PACKAGES += \
+#     android.hardware.usb.gadget-service.aurora

@@ -5,7 +5,7 @@
 # only what upstream does not define.
 
 # Aurora platform property namespace (see property_contexts).
-type vendor_aurora_prop, property_type, vendor_internal_prop;
+type vendor_aurora_prop, property_type, vendor_property_type, vendor_internal_property_type;
 
 # vendor_init writes device props into property_service during boot.
 set_prop(vendor_init, vendor_aurora_prop)

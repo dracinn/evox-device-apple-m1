@@ -4,6 +4,12 @@
 # sysfs_* genfs labels) come from AOSP system/sepolicy — this file holds
 # only what upstream does not define.
 
+# sysfs labels used by genfs_contexts — Android 17 system/sepolicy no
+# longer defines device-class sysfs types for these. sysfs_batteryinfo
+# still exists upstream; backlight/hwmon do not.
+type sysfs_backlight, fs_type, sysfs_type;
+type sysfs_hwmon, fs_type, sysfs_type;
+
 # Aurora platform property namespace (see property_contexts).
 type vendor_aurora_prop, property_type, vendor_property_type, vendor_internal_property_type;
 

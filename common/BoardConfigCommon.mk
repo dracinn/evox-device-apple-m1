@@ -21,6 +21,9 @@ TARGET_SUPPORTS_64_BIT_APPS := true
 # Android patch series) and prebuilt images are staged into boot/packaging.
 TARGET_NO_KERNEL := false
 BOARD_USES_PREBUILT_KERNEL := true
+# arm64 kernels are raw uncompressed Image — lineage's kernel.mk task
+# requires this even for prebuilt flows.
+BOARD_KERNEL_IMAGE_NAME := Image
 # BOARD_PREBUILT_KERNEL_IMAGE set per-board in BoardConfig.mk
 # BOARD_PREBUILT_DTBIMAGE_DIR set per-board in BoardConfig.mk
 

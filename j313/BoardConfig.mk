@@ -2,20 +2,21 @@
 
 -include device/apple/m1/common/BoardConfigCommon.mk
 
-TARGET_BOARD_PLATFORM := aurora
+TARGET_BOARD_PLATFORM := m1
 TARGET_BOOTLOADER_BOARD_NAME := j313
 TARGET_NO_BOOTLOADER := true          # Apple boot ROM + Aurora chain, not a phone BL
 
 # --- Kernel / boot image -------------------------------------------------
-# Kernel + initramfs are packaged as an EFI-loadable artifact by
-# tools/image/package-boot.sh; the Aurora boot chain (Aura/m1n1) loads it.
-# A standard Android boot.img is NOT used at this stage — see docs/boot/.
-BOARD_PREBUILT_KERNEL_IMAGE := kernel/aurora/build/Image
-BOARD_PREBUILT_DTBIMAGE_DIR := kernel/aurora/build/dtbs
+# Kernel + initramfs are packaged as an EFI-loadable artifact; the boot
+# chain (Aura/m1n1) loads it. A standard Android boot.img is NOT used at
+# this stage. Kernel artifacts are built by evox-kernel-apple-m1 and
+# staged here by the build orchestrator — never committed.
+BOARD_PREBUILT_KERNEL_IMAGE := device/apple/m1/prebuilts/kernel/Image
+BOARD_PREBUILT_DTBIMAGE_DIR := device/apple/m1/prebuilts/kernel/dtbs
 BOARD_KERNEL_DTB := t8103-j313.dtb
 
 BOARD_KERNEL_CMDLINE += \
-    androidboot.hardware=aurora \
+    androidboot.hardware=m1 \
     androidboot.hardware.platform=t8103 \
     printk.devkmsg=on \
     firmware_class.path=/vendor/firmware

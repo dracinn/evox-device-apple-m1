@@ -11,10 +11,16 @@ TARGET_NO_BOOTLOADER := true          # Apple boot ROM + Aurora chain, not a pho
 # chain (Aura/m1n1) loads it. A standard Android boot.img is NOT used at
 # this stage. Kernel artifacts are built by evox-kernel-apple-m1 and
 # staged here by the build orchestrator — never committed.
-BOARD_PREBUILT_KERNEL_IMAGE := device/apple/m1/prebuilts/kernel/Image
+# lineage kernel.mk keys off TARGET_PREBUILT_KERNEL — copies it to
+# $(PRODUCT_OUT)/kernel, which boot image packaging and the VINTF
+# kernel-config checks consume. (BOARD_PREBUILT_KERNEL_IMAGE is not read
+# by anything in this build system.)
+TARGET_PREBUILT_KERNEL := device/apple/m1/prebuilts/kernel/Image
 # Android 17 validation: PREBUILT_DTBIMAGE_DIR requires explicit opt-in.
 # Provisional — Apple boot chains source dtbs via the bootloader (m1n1);
 # final packaging is boot-chain work, this satisfies image generation.
+# NOTE: dtb.img is built from EVERY .dtb in this dir — staging limits it
+# to the t8103 family, do not drop the whole upstream dtb set in here.
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_PREBUILT_DTBIMAGE_DIR := device/apple/m1/prebuilts/kernel/dtbs
 BOARD_KERNEL_DTB := t8103-j313.dtb

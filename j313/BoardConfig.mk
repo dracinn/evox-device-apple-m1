@@ -34,7 +34,10 @@ BOARD_KERNEL_CMDLINE += \
 # --- Partitions (Stage 1: discrete, debuggable) ---------------------------
 # Sizes are starting allocations for the dedicated Android region created
 # alongside the untouched macOS APFS container. See docs/boot/dual-boot.md.
-BOARD_BOOTIMAGE_PARTITION_SIZE := 67108864          # 64 MiB
+# aurora_defconfig produces a fat uncompressed Image (~62 MB — everything
+# builtin, no compression); 64 MiB does not fit kernel+ramdisk+dtb.
+# Partition sizes are notional anyway on the Apple boot chain.
+BOARD_BOOTIMAGE_PARTITION_SIZE := 134217728         # 128 MiB
 BOARD_DTBIMAGE_PARTITION_SIZE := 4194304            # 4 MiB
 BOARD_SYSTEMIMAGE_PARTITION_SIZE := 3221225472      # 3 GiB
 BOARD_VENDORIMAGE_PARTITION_SIZE := 1073741824      # 1 GiB

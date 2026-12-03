@@ -1,8 +1,13 @@
-# vndservice_contexts — AIDL HAL service names → SELinux service types.
+# service_contexts — AIDL HAL service names → SELinux service types.
 #
 # servicemanager refuses vendor AIDL service registration for names not
 # listed here. Qualified names must match vintf/manifest.xml instances:
 # <package>.<Interface>/default.
+#
+# Note: these belong in service_contexts (AIDL HALs register with
+# servicemanager), NOT vndservice_contexts — the legacy vndservicemanager
+# path requires vndservice_manager_type, which platform HAL service types
+# deliberately do not carry.
 
 # Graphics (mapper is a native client lib — no service name exists)
 android.hardware.graphics.composer3.IComposer/default      u:object_r:hal_graphics_composer_service:s0

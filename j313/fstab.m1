@@ -1,0 +1,19 @@
+# Android fstab for J313 — Stage 1 discrete partition layout.
+#
+# The Android region lives in its own partition set created next to the
+# macOS APFS container (untouched). Actual by-name device nodes depend on
+# the NVMe layout chosen by the installer — update /dev/block/... paths to
+# match the generated GPT scheme. See docs/boot/dual-boot.md.
+#
+# <src>                         <mnt_point>  <type>  <mnt_flags>                <fs_mgr_flags>
+
+# BOARD_AVB_ENABLE is false in Stage 1 (Apple boot policy + Aura chain
+# replaces AVB) — the erofs mounts must not carry the avb flag or
+# first_stage_mount fails the AVB lookup.
+/dev/block/by-name/system       /system      erofs   ro                         wait
+/dev/block/by-name/vendor       /vendor      erofs   ro                         wait
+/dev/block/by-name/userdata     /data        ext4    noatime,nosuid,nodev       wait,check,formattable,quota,latefs
+/dev/block/by-name/metadata     /metadata    ext4    noatime,nosuid,nodev       wait,check,formattable,first_stage_mount
+
+# Stage 2 (dynamic partitions) replaces the discrete system/vendor entries:
+#   super -> system, system_ext, product, vendor, odm (dm-linear + dm-verity)

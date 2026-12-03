@@ -1,0 +1,25 @@
+# vndservice_contexts — AIDL HAL service names → SELinux service types.
+#
+# servicemanager refuses vendor AIDL service registration for names not
+# listed here. Qualified names must match vintf/manifest.xml instances:
+# <package>.<Interface>/default.
+
+# Graphics (mapper is a native client lib — no service name exists)
+android.hardware.graphics.composer3.IComposer/default      u:object_r:hal_graphics_composer_service:s0
+android.hardware.graphics.allocator.IAllocator/default     u:object_r:hal_graphics_allocator_service:s0
+
+# Audio (module + effects factory share the audio service type)
+android.hardware.audio.IModule/default                     u:object_r:hal_audio_service:s0
+android.hardware.audio.effect.IFactory/default             u:object_r:hal_audio_service:s0
+
+# Connectivity
+android.hardware.wifi.IWifi/default                        u:object_r:hal_wifi_service:s0
+android.hardware.bluetooth.IBluetoothHci/default           u:object_r:hal_bluetooth_service:s0
+
+# Platform services
+android.hardware.power.IPower/default                      u:object_r:hal_power_service:s0
+android.hardware.health.IHealth/default                    u:object_r:hal_health_service:s0
+android.hardware.thermal.IThermal/default                  u:object_r:hal_thermal_service:s0
+android.hardware.usb.IUsb/default                          u:object_r:hal_usb_service:s0
+android.hardware.light.ILights/default                     u:object_r:hal_light_service:s0
+android.hardware.usb.gadget.IUsbGadget/default               u:object_r:hal_usb_service:s0

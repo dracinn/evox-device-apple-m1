@@ -1,0 +1,19 @@
+# ueventd.j313.rc — device node permissions for J313.
+
+# DRM/KMS + GPU render node (AGX via Aurora kernel drm driver)
+/dev/dri/card0            0660   system     graphics
+/dev/dri/renderD128       0660   system     graphics
+
+# Input: Apple SPI keyboard + trackpad appear as evdev nodes
+/dev/input/event*         0660   system     input
+
+# DMA-BUF heaps (allocator service)
+/dev/dma_heap/system      0666   system     system
+/dev/dma_heap/system-uncached 0666 system    system
+
+# Media: AVD (Apple Video Decoder) — drivers/media/platform/apple/avd
+# registers a V4L2 stateless decoder at /dev/video0 + media controller.
+# t8103 variant capabilities (avd-drv.c): HEVC, H.264, VP9 — no AV1
+# (M1 media engine predates AV1 hardware).
+/dev/video*               0660   system     media
+/dev/media*               0660   system     media

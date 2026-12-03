@@ -1,0 +1,83 @@
+# init.j313.rc — MacBook Air M1 board init.
+# Sysfs paths verified against pinned kernel DT + drivers (cafee219).
+
+import /vendor/etc/init/hw/init.m1.rc
+
+on boot
+    # Display backlight via the DCP DRM driver (drivers/gpu/drm/apple/
+    # dcp_backlight.c) — registers a standard backlight class device.
+    chmod 0660 /sys/class/backlight/apple-dcp-bl/brightness
+    chown system system /sys/class/backlight/apple-dcp-bl/brightness
+    # Class glob as fallback — verify exact registered name on first boot.
+    chmod 0660 /sys/class/backlight/*/brightness
+    chown system system /sys/class/backlight/*/brightness
+
+    # Keyboard backlight: pwm-leds "kbd_backlight" (leds class, fpwm1).
+    chmod 0660 /sys/class/leds/kbd_backlight/brightness
+    chown system system /sys/class/leds/kbd_backlight/brightness
+
+    # Power supplies from drivers/power/supply/macsmc-power.c.
+    chown system system /sys/class/power_supply/macsmc-battery/uevent
+    chown system system /sys/class/power_supply/macsmc-ac/uevent
+
+on property:ro.debuggable=1
+    # Development convenience only — never ship permissive.
+    # (Handled via kernel cmdline androidboot.selinux=permissive in dev builds.)
+
+# --- HAL services ---------------------------------------------------------
+# Service names must match vintf/manifest.xml entries.
+# Graphics services are NOT declared here: allocator.rc ships inside
+# android.hardware.graphics.allocator-service.minigbm, the composer3 service
+# inside the drm_hwcomposer APEX, and mapper.minigbm is a client library
+# (no daemon). See vintf/manifest.xml.
+
+service vendor.audio /vendor/bin/hw/android.hardware.audio.service.aurora
+    class hal
+    user audioserver
+    group audio
+
+service vendor.audio_effect /vendor/bin/hw/android.hardware.audio.effect-service.m1
+    class hal
+    user audioserver
+    group audio
+
+service vendor.wifi /vendor/bin/hw/android.hardware.wifi-service.m1
+    class hal
+    user wifi
+    group wifi inet net_admin net_raw
+
+service vendor.bluetooth /vendor/bin/hw/android.hardware.bluetooth-service.m1
+    class hal
+    user bluetooth
+    group bluetooth net_bt_admin
+
+service vendor.power /vendor/bin/hw/android.hardware.power-service.m1
+    class hal
+    user system
+    group system
+
+service vendor.health /vendor/bin/hw/android.hardware.health-service.m1
+    class hal
+    user system
+    group system input
+
+service vendor.thermal /vendor/bin/hw/android.hardware.thermal-service.m1
+    class hal
+    user system
+    group system
+
+service vendor.usb /vendor/bin/hw/android.hardware.usb-service.m1
+    class hal
+    user system
+    group system
+
+service vendor.light /vendor/bin/hw/android.hardware.light-service.m1
+    class hal
+    user system
+    group system input
+
+# USB gadget configfs control (adb/FunctionFS via CONFIG_USB_CONFIGFS_F_FS)
+service vendor.usb_gadget /vendor/bin/hw/android.hardware.usb.gadget-service.m1
+    class hal
+    user system
+    group system

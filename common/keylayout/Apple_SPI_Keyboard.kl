@@ -1,0 +1,33 @@
+# Apple_SPI_Keyboard.kl — key layout for the J313 internal keyboard.
+#
+# Device name "Apple SPI Keyboard" (drivers/input/keyboard/applespi.c).
+# The kernel driver translates the F-row to these Linux keycodes
+# (APPLE_FLAG_FKEY table in applespi.c); this file maps them onto
+# Android keycodes. Standard alphanumerics/modifiers are covered by
+# Generic.kl.
+
+# F1/F2 — display brightness (DCP backlight)
+key 224   BRIGHTNESS_DOWN
+key 225   BRIGHTNESS_UP
+
+# F3 — Mission Control → recent apps
+key 120   APP_SWITCH
+
+# F4 — Launchpad/Spotlight → search
+key 204   SEARCH
+
+# F5/F6 — emitted as kbd illumination by the driver (pre-M1 layout);
+# no Android keycode exists for these — map to plain F-keys so they
+# remain usable/bindable.
+key 229   F5
+key 230   F6
+
+# F7-F9 — media transport
+key 165   MEDIA_PREVIOUS
+key 164   MEDIA_PLAY_PAUSE
+key 163   MEDIA_NEXT
+
+# F10-F12 — volume
+key 113   VOLUME_MUTE
+key 114   VOLUME_DOWN
+key 115   VOLUME_UP

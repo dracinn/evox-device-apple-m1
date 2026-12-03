@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Device compatibility matrix — J313.
+
+  Declares which framework HALs this device's vendor image must satisfy.
+  Kernel config requirements are listed so VINTF can check the running
+  Android-targeted Aurora kernel.
+-->
+<compatibility-matrix version="1.0" type="device">
+    <!-- Kernel provided: Aurora linux @ cafee219 → 7.3.0 -->
+    <kernel version="7.3.0">
+        <!--
+          Conditions the kernel config must meet — mirrors
+          kernel/aurora/configs/asahidroid_j313.fragment (verified at build
+          time by kernel/aurora/scripts/audit-kernel-config.sh; runtime
+          checked from /proc/config.gz via CONFIG_IKCONFIG).
+        -->
+        <config><key>CONFIG_ANDROID_BINDER_IPC</key><value type="tristate">y</value></config>
+        <config><key>CONFIG_ANDROID_BINDERFS</key><value type="tristate">y</value></config>
+        <config><key>CONFIG_SECURITY_SELINUX</key><value type="tristate">y</value></config>
+        <config><key>CONFIG_DMA_SHARED_BUFFER</key><value type="tristate">y</value></config>
+        <config><key>CONFIG_SYNC_FILE</key><value type="tristate">y</value></config>
+        <config><key>CONFIG_DMABUF_HEAPS</key><value type="tristate">y</value></config>
+        <config><key>CONFIG_DMABUF_HEAPS_SYSTEM</key><value type="tristate">y</value></config>
+        <config><key>CONFIG_PSI</key><value type="tristate">y</value></config>
+        <config><key>CONFIG_MEMCG</key><value type="tristate">y</value></config>
+        <config><key>CONFIG_EROFS_FS</key><value type="tristate">y</value></config>
+        <config><key>CONFIG_OVERLAY_FS</key><value type="tristate">y</value></config>
+        <config><key>CONFIG_DM_VERITY</key><value type="tristate">y</value></config>
+        <config><key>CONFIG_DM_CRYPT</key><value type="tristate">y</value></config>
+        <config><key>CONFIG_PM_WAKELOCKS</key><value type="tristate">y</value></config>
+        <config><key>CONFIG_STATIC_USERMODEHELPER</key><value type="tristate">y</value></config>
+        <config><key>CONFIG_IKCONFIG_PROC</key><value type="tristate">y</value></config>
+    </kernel>
+</compatibility-matrix>

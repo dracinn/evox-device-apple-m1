@@ -1,0 +1,16 @@
+# recovery.fstab — TWRP/OrangeFox partition table for J313.
+#
+# TWRP fstab format: <src> <mnt> <type> <flags...> — NOT the same format as
+# fstab.aurora. /dev/block/by-name/* names must match the GPT labels the
+# installer writes (docs/boot/dual-boot.md).
+#
+# The ESP line is what makes bootchain updates work: OrangeFox can mount the
+# EFI System Partition (vfat) and run a bootchain zip payload that replaces
+# Stage-2/u-boot/kernel artifacts — see docs/boot/recovery.md.
+
+/dev/block/by-name/system    /system     erofs   ro            flags=display="System";backup=1;flashimg;partitiontools
+/dev/block/by-name/vendor    /vendor     erofs   ro            flags=display="Vendor";backup=1;flashimg;partitiontools
+/dev/block/by-name/userdata  /data       ext4    noatime       flags=display="Data";backup=1;wipeingui;encryptable=footer
+/dev/block/by-name/metadata  /metadata   ext4    noatime       flags=display="Metadata";wipeingui;partitiontools
+/dev/block/by-name/esp       /esp        vfat    rw            flags=display="Bootchain (ESP)";partitiontools
+auto                         /usb-otg    auto    defaults      flags=display="USB-OTG";backup=0;partitiontools

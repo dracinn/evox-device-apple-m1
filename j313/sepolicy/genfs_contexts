@@ -1,0 +1,21 @@
+# genfs_contexts — sysfs/procfs labeling for J313 hardware nodes.
+#
+# Node paths verified against pinned kernel (cafee219) device tree +
+# drivers: macsmc-power.c → /sys/class/power_supply/{macsmc-battery,
+# macsmc-ac}; DCP backlight → /sys/class/backlight/; pwm-leds
+# "kbd_backlight" → /sys/class/leds/; SMC hwmon → /sys/class/hwmon/.
+
+# Battery + charger (drivers/power/supply/macsmc-power.c)
+genfscon sysfs /class/power_supply/macsmc-battery   u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /class/power_supply/macsmc-ac        u:object_r:sysfs_batteryinfo:s0
+
+# Display backlight (dcp_backlight.c) + keyboard backlight (pwm-leds)
+genfscon sysfs /class/backlight                     u:object_r:sysfs_backlight:s0
+genfscon sysfs /class/leds/kbd_backlight            u:object_r:sysfs_backlight:s0
+
+# Thermal: t8103-j313.dts has NO thermal-zones node — all sensors arrive via
+# drivers/hwmon/macsmc-hwmon.c (hwmon-laptop.dtsi: named SMC keys like
+# "Battery Hotspot"/TB0T, "Charge Regulator Temp"/TCHP, "WiFi/BT Module
+# Temp"/TW0P, power/voltage rails). Thermal HAL must enumerate hwmon labels,
+# not thermal_zone indices.
+genfscon sysfs /class/hwmon                         u:object_r:sysfs_hwmon:s0

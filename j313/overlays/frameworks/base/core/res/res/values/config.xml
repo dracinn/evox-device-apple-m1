@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Laptop windowing defaults for J313 -->
+    <bool name="config_freeformWindowManagement">true</bool>
+    <bool name="config_showNavigationBar">false</bool>
+    <integer name="config_longPressOnPowerBehavior">1</integer>
+    <!-- TODO(phase-6): desktop launcher, external display policy, lid behavior -->
+</resources>

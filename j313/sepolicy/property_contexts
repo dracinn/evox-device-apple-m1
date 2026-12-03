@@ -1,0 +1,10 @@
+# property_contexts — Aurora vendor property namespaces.
+#
+# ro.vendor.aurora.*   — build-time device identification (set via
+#                        PRODUCT_VENDOR_PROPERTIES, never written at runtime)
+# persist.vendor.aurora.* — runtime HAL state (display prefs, speaker
+#                           protection tuning, wifi country)
+
+ro.vendor.aurora.             u:object_r:vendor_aurora_prop:s0
+persist.vendor.aurora.        u:object_r:vendor_aurora_prop:s0
+vendor.aurora.                u:object_r:vendor_aurora_prop:s0

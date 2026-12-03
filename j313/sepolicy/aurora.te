@@ -1,0 +1,22 @@
+# aurora.te — AsahiDroid-specific SELinux policy for J313.
+#
+# Standard HAL domains/types (hal_*_service, hal_*_default_exec,
+# sysfs_* genfs labels) come from AOSP system/sepolicy — this file holds
+# only what upstream does not define.
+
+# Aurora platform property namespace (see property_contexts).
+type vendor_aurora_prop, property_type, vendor_internal_prop;
+
+# vendor_init writes device props into property_service during boot.
+set_prop(vendor_init, vendor_aurora_prop)
+
+# Aurora HAL daemons read their build/persist props.
+set_prop(hal_power_default, vendor_aurora_prop)
+set_prop(hal_thermal_default, vendor_aurora_prop)
+set_prop(hal_audio_default, vendor_aurora_prop)
+set_prop(hal_wifi_default, vendor_aurora_prop)
+
+# Speaker protection: the audio HAL talks to speakerguardd over a vendor
+# socket before enabling the tas5770l amps. Label staged at first boot —
+# placeholder until the daemon protocol is defined (phase-4).
+# type hal_speakerguard_exec, exec_type, vendor_file_type, file_type;

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  VINTF device manifest — J313 (Evolution X).
+
+  Declares the HAL interfaces this device provides. Version tags track the
+  pinned AOSP release; confirm levels when the AOSP branch is selected.
+-->
+<manifest version="1.0" type="device">
+    <!--
+      Graphics stack HALs are declared by module VINTF fragments, not here:
+        - android.hardware.graphics.composer3 IComposer/default (AIDL v4):
+          hwc3-drm.xml inside the com.android.hardware.graphics.composer
+          .drm_hwcomposer APEX.
+        - android.hardware.graphics.allocator IAllocator/default (AIDL v2):
+          allocator.xml on android.hardware.graphics.allocator-service.minigbm.
+        - mapper (native) v5.0 instance "minigbm": mapper.minigbm.xml on the
+          mapper.minigbm client library.
+      Do not re-declare them — a device manifest entry would duplicate the
+      fragment at assembly.
+    -->
+    <hal format="aidl">
+        <name>android.hardware.audio</name>
+        <version>7</version>
+        <interface>
+            <name>IModule</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl">
+        <name>android.hardware.audio.effect</name>
+        <version>7</version>
+        <interface>
+            <name>IFactory</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl">
+        <name>android.hardware.wifi</name>
+        <version>1</version>
+        <interface>
+            <name>IWifi</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl">
+        <name>android.hardware.bluetooth</name>
+        <version>1</version>
+        <interface>
+            <name>IBluetoothHci</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl">
+        <name>android.hardware.power</name>
+        <version>5</version>
+        <interface>
+            <name>IPower</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl">
+        <name>android.hardware.health</name>
+        <version>3</version>
+        <interface>
+            <name>IHealth</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl">
+        <name>android.hardware.thermal</name>
+        <version>2</version>
+        <interface>
+            <name>IThermal</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl">
+        <name>android.hardware.usb</name>
+        <version>1</version>
+        <interface>
+            <name>IUsb</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl">
+        <name>android.hardware.usb.gadget</name>
+        <version>2</version>
+        <interface>
+            <name>IUsbGadget</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl">
+        <name>android.hardware.light</name>
+        <version>2</version>
+        <interface>
+            <name>ILights</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+
+    <!-- Kernel provided: Aurora linux @ cafee219, Makefile reports 7.3.0 -->
+    <kernel target-level="1" version="7.3.0" />
+</manifest>

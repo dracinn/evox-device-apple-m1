@@ -1,0 +1,11 @@
+# init.recovery.aurora.rc — J313-specific init inside the recovery ramdisk.
+# Merged into the recovery init during the fox build (TARGET_RECOVERY_DEVICE_DIRS).
+
+on init
+    # Recovery sysfs access (verified paths — see device init.j313.rc)
+    chmod 0660 /sys/class/backlight/apple-dcp-bl/brightness
+    chmod 0660 /sys/class/leds/kbd_backlight/brightness
+
+on boot
+    # ESP is vfat — mountable on demand by the bootchain flash flow or the
+    # file manager; left unmounted at boot (TWRP mounts via recovery.fstab).

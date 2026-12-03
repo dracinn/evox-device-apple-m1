@@ -1,0 +1,4 @@
+# staged binaries — never commit, they come from CI/cloud builds
+prebuilts/graphics/android/
+*.img
+*.dtb

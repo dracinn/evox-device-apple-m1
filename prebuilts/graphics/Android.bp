@@ -1,0 +1,92 @@
+// Prebuilt Aurora Mesa binaries — the vendor-blob pattern.
+//
+// The .so files under android/ are the output of the meson cross build
+// (tools/graphics/build-mesa.sh → out/graphics/android/), copied into the
+// tree by tools/build/build-aosp.sh before Soong runs. They are NOT in
+// git — see the repo .gitignore.
+//
+// DT_NEEDED sets are declared as shared_libs so Soong's check_elf
+// validates the vendored ABI at build time. libdrm/libz resolve to
+// AOSP's vendor variants (external/libdrm 2.4.124, external/zlib) — do
+// not ship our wrap-built copies, they would collide with the vendor
+// variants that minigbm pulls.
+
+cc_prebuilt_library_shared {
+    name: "libgallium_dri",
+    vendor: true,
+    srcs: ["android/libgallium_dri.so"],
+    shared_libs: [
+        "libdrm",
+        "liblog",
+        "libsync",
+        "libz",
+        "libc++_shared",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libEGL_mesa",
+    vendor: true,
+    stem: "libEGL_mesa",
+    relative_install_path: "egl",
+    srcs: ["android/libEGL.so"],
+    shared_libs: [
+        "libgallium_dri",
+        "libdrm",
+        "libhardware",
+        "liblog",
+        "libnativewindow",
+        "libsync",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libGLESv1_CM_mesa",
+    vendor: true,
+    stem: "libGLESv1_CM_mesa",
+    relative_install_path: "egl",
+    srcs: ["android/libGLESv1_CM.so"],
+    shared_libs: ["libgallium_dri"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libGLESv2_mesa",
+    vendor: true,
+    stem: "libGLESv2_mesa",
+    relative_install_path: "egl",
+    srcs: ["android/libGLESv2.so"],
+    shared_libs: ["libgallium_dri"],
+}
+
+cc_prebuilt_library_shared {
+    name: "vulkan.aurora",
+    vendor: true,
+    relative_install_path: "hw",
+    srcs: ["android/libvulkan_asahi.so"],
+    shared_libs: [
+        "libdrm",
+        "libhardware",
+        "liblog",
+        "libnativewindow",
+        "libsync",
+        "libz",
+        "libc++_shared",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libgbm_mesa",
+    vendor: true,
+    srcs: ["android/libgbm_mesa.so"],
+    shared_libs: ["libdrm"],
+}
+
+cc_prebuilt_library_shared {
+    name: "dri_gbm",
+    vendor: true,
+    srcs: ["android/dri_gbm.so"],
+    shared_libs: [
+        "libdrm",
+        "libgallium_dri",
+    ],
+}

@@ -1,0 +1,23 @@
+# file_contexts — J313 device-specific SELinux labeling.
+#
+# Bring-up targets permissive mode; finalize contexts before enforcing.
+
+# HAL service binaries
+# Graphics: allocator service ships its own rc + fragment; the composer is
+# inside the drm_hwcomposer APEX (its own file_contexts); mapper is a lib.
+/vendor/bin/hw/android\.hardware\.graphics\.allocator-service\.minigbm  u:object_r:hal_graphics_allocator_default_exec:s0
+/vendor/bin/hw/android\.hardware\.audio\.service\.aurora                u:object_r:hal_audio_default_exec:s0
+/vendor/bin/hw/android\.hardware\.wifi-service\.aurora                  u:object_r:hal_wifi_default_exec:s0
+/vendor/bin/hw/android\.hardware\.bluetooth-service\.aurora             u:object_r:hal_bluetooth_default_exec:s0
+/vendor/bin/hw/android\.hardware\.power-service\.aurora                 u:object_r:hal_power_default_exec:s0
+/vendor/bin/hw/android\.hardware\.health-service\.aurora                u:object_r:hal_health_default_exec:s0
+/vendor/bin/hw/android\.hardware\.thermal-service\.aurora               u:object_r:hal_thermal_default_exec:s0
+/vendor/bin/hw/android\.hardware\.usb-service\.aurora                   u:object_r:hal_usb_default_exec:s0
+/vendor/bin/hw/android\.hardware\.light-service\.aurora                 u:object_r:hal_light_default_exec:s0
+
+# Aurora firmware blobs
+/vendor/firmware(/.*)?    u:object_r:vendor_firmware_file:s0
+
+# UCM2 profiles staged from alsa-ucm-conf-asahi (generic vendor config type)
+/vendor/etc/ucm2(/.*)?    u:object_r:vendor_configs_file:s0
+/vendor/bin/hw/android\.hardware\.usb\.gadget-service\.aurora           u:object_r:hal_usb_default_exec:s0

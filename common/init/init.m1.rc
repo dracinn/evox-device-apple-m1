@@ -1,0 +1,41 @@
+# init.m1.rc — shared Aurora platform init (first-stage / early boot).
+#
+# Board-specific init (init.j313.rc) handles DT-derived device specifics.
+
+on early-init
+    # Aurora device tree is passed by the boot chain; record it for
+    # debugging before anything else touches the hardware.
+    write /proc/sys/kernel/hostname asahidroid
+
+on init
+    # Binder IPC devices. The kernel must provide CONFIG_ANDROID_BINDERFS.
+    mkdir /dev/binderfs
+    mount binderfs binderfs /dev/binderfs stats=global
+    chmod 0755 /dev/binderfs
+    symlink /dev/binderfs/binder /dev/binder
+    symlink /dev/binderfs/hwbinder /dev/hwbinder
+    symlink /dev/binderfs/vndbinder /dev/vndbinder
+
+    # DMA-BUF heaps for the graphics allocator.
+    mkdir /dev/dma_heap 0755 root root
+    mount tmpfs tmpfs /dev/dma_heap
+
+on fs
+    mount_all /vendor/etc/fstab.m1 --early
+
+on late-fs
+    # Firmware staging: Aurora firmware blobs land in /vendor/firmware.
+    # Kernel firmware search path.
+    write /sys/module/firmware_class/parameters/path /vendor/firmware
+
+on post-fs
+    # Kernel logs to pstore for post-mortem boot debugging.
+    mkdir /sys/fs/pstore 0755 root root
+    mount pstore pstore /sys/fs/pstore
+
+on boot
+    # DRM device access for the composer service.
+    chmod 0660 /dev/dri/card0
+    chown system graphics /dev/dri/card0
+    chmod 0660 /dev/dri/renderD128
+    chown system graphics /dev/dri/renderD128

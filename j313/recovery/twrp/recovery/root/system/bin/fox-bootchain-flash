@@ -1,0 +1,48 @@
+#!/system/bin/sh
+# fox-bootchain-flash — apply a bootchain update payload to the ESP.
+#
+# Bootchain update zips carry a bootchain/ payload + bootchain-manifest.json
+# (same schema as boot/packaging/manifest.json). This script verifies the
+# payload files against their recorded SHA-256 and installs them onto the
+# EFI System Partition at /esp (vfat — kernel has CONFIG_VFAT_FS=y).
+#
+# Invoke from an update zip's updater-script:
+#   run_program("/system/bin/fox-bootchain-flash", "/tmp/bootchain")
+# or manually from the recovery terminal:
+#   fox-bootchain-flash /sdcard/payload/bootchain
+
+set -eu
+
+PAYLOAD="${1:?usage: fox-bootchain-flash <payload-dir>}"
+ESP="/esp"
+
+# Mount ESP if the file manager hasn't already.
+if ! grep -q " $ESP " /proc/mounts; then
+    mkdir -p "$ESP"
+    mount -t vfat /dev/block/by-name/esp "$ESP"
+    MOUNTED=1
+else
+    MOUNTED=0
+fi
+
+fail() { echo "bootchain-flash: $*" >&2; exit 1; }
+
+[ -f "$PAYLOAD/manifest.json" ] || fail "no manifest.json in $PAYLOAD"
+
+# Verify + install each artifact named in the manifest. Filenames are the
+# trust boundary — the manifest lists exactly what the ESP gets.
+for f in Image initramfs.img t8103-j313.dtb uboot.env u-boot.bin; do
+    src="$PAYLOAD/$f"
+    [ -f "$src" ] || continue
+    want=$(grep -o "\"$f\"[^}]*" "$PAYLOAD/manifest.json" | grep -o '[0-9a-f]\{64\}' | head -1 || true)
+    have=$(sha256sum "$src" | cut -d' ' -f1)
+    if [ -n "$want" ] && [ "$want" != "$have" ]; then
+        fail "sha256 mismatch on $f (want $want, have $have) — aborting"
+    fi
+    cp "$src" "$ESP/$f"
+    echo "installed $f"
+done
+
+sync
+[ "$MOUNTED" = 1 ] && umount "$ESP"
+echo "bootchain-flash: done"

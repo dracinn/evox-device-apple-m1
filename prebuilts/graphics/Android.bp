@@ -11,6 +11,18 @@
 // not ship our wrap-built copies, they would collide with the vendor
 // variants that minigbm pulls.
 
+// The NDK C++ runtime both C++ mesa libs link against (DT_NEEDED
+// libc++_shared.so). Android 17's platform libcxx does not define a
+// module by this name, and static-linking libc++ into multiple
+// interlinked shared libs would duplicate runtime state across library
+// boundaries — the NDK redistributable is the correct mechanism.
+// Binary copied from android-ndk-r27c sysroot (mesa/Containerfile pin).
+cc_prebuilt_library_shared {
+    name: "libc++_shared",
+    vendor: true,
+    srcs: ["android/libc++_shared.so"],
+}
+
 cc_prebuilt_library_shared {
     name: "libgallium_dri",
     vendor: true,

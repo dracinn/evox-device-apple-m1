@@ -15,8 +15,9 @@
 /vendor/bin/hw/android\.hardware\.usb-service\.aurora                   u:object_r:hal_usb_default_exec:s0
 /vendor/bin/hw/android\.hardware\.light-service\.aurora                 u:object_r:hal_light_default_exec:s0
 
-# Aurora firmware blobs
-/vendor/firmware(/.*)?    u:object_r:vendor_firmware_file:s0
+# Aurora firmware blobs — returns with the vendor firmware packaging work;
+# vendor_firmware_file no longer exists in Android 17 sepolicy anyway.
+# /vendor/firmware(/.*)?    u:object_r:vendor_firmware_file:s0
 
 # UCM2 profiles staged from alsa-ucm-conf-asahi (generic vendor config type)
 /vendor/etc/ucm2(/.*)?    u:object_r:vendor_configs_file:s0

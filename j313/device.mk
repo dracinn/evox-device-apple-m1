@@ -4,8 +4,13 @@
 # These are plain files, not modules — stage via PRODUCT_COPY_FILES only.
 # ueventd.j313.rc → ueventd.m1.rc: ueventd loads
 # /vendor/etc/ueventd.${ro.hardware}.rc and ro.hardware=m1.
+# fstab.m1 also lands in the boot ramdisk (root + first_stage_ramdisk,
+# matching device/google/trout): first-stage init cannot read the vendor
+# copy before mounting vendor, so without this no partition mounts.
 PRODUCT_COPY_FILES += \
     device/apple/m1/j313/fstab.m1:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.m1 \
+    device/apple/m1/j313/fstab.m1:$(TARGET_COPY_OUT_RAMDISK)/fstab.m1 \
+    device/apple/m1/j313/fstab.m1:$(TARGET_COPY_OUT_RAMDISK)/first_stage_ramdisk/fstab.m1 \
     device/apple/m1/j313/init/init.j313.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.j313.rc \
     device/apple/m1/j313/init/ueventd.j313.rc:$(TARGET_COPY_OUT_VENDOR)/etc/ueventd.m1.rc
 

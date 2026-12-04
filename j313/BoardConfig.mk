@@ -115,3 +115,8 @@ TW_DEVICE_VERSION := 1
 # opt into the USB storage UI (orangefox.mk disables it by default) —
 # kernel usb host chain is working; the mount page should expose usb-otg
 OF_ENABLE_USB_STORAGE := 1
+
+# smc battery nodes are named macsmc-battery/macsmc-ac, not the hardcoded
+# "battery" — point the recovery at the real path (healthd already reads it
+# fine; this covers the legacy fallback path)
+TW_CUSTOM_BATTERY_PATH := /sys/class/power_supply/macsmc-battery

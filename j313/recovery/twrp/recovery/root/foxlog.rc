@@ -1,0 +1,7 @@
+
+on boot
+    start foxlog
+
+service foxlog /system/bin/sh /system/bin/foxlog.sh
+    user root
+    group root

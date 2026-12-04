@@ -22,7 +22,7 @@ PRODUCT_BRAND := $(BOARD_VENDOR)
 PRODUCT_MODEL := MacBook Air M1
 PRODUCT_MANUFACTURER := Apple
 
-DEVICE_PATH := device/$(PRODUCT_BRAND)/$(PRODUCT_DEVICE)
-COMMON_PATH := device/$(PRODUCT_BRAND)/$(COMMON_SOC)-common
+DEVICE_PATH := device/apple/m1/$(PRODUCT_DEVICE)
+COMMON_PATH := device/apple/m1/common
 
 $(call inherit-product, $(DEVICE_PATH)/device-j313.mk)

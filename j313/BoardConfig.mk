@@ -93,7 +93,7 @@ TW_MAX_BRIGHTNESS := 255
 TW_DEFAULT_BRIGHTNESS := 180
 TW_THEME := landscape_hdpi        # laptop panel — landscape UI
 # simpledrm on limine chain is XRGB8888-only; RGB565 drmModeAddFB2 fails -EINVAL (SIGABRT)
-TARGET_RECOVERY_PIXEL_FORMAT := "RGBX_8888"
+TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 TW_FRAMERATE := 60
 
 # Battery: no health HAL inside recovery — read macsmc-power sysfs directly.

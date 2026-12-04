@@ -59,6 +59,21 @@ DEVICE_MATRIX_FILE := device/apple/m1/j313/vintf/compatibility_matrix.xml
 # --- SELinux --------------------------------------------------------------
 BOARD_SEPOLICY_DIRS += device/apple/m1/j313/sepolicy
 
+# --- Recovery image generation (OrangeFox/standalone recovery.img) --------
+# Without BOARD_RECOVERYIMAGE_PARTITION_SIZE the build system never wires
+# INSTALLED_RECOVERYIMAGE_TARGET into the graph — the recoveryimage goal then
+# packages an empty root (observed: 2-minute "successful" hollow build).
+# Sizes are notional: the Apple boot chain boots kernel+initramfs directly,
+# the img is only a container we harvest the ramdisk from.
+BOARD_RECOVERYIMAGE_PARTITION_SIZE := 134217728   # 128 MiB notional
+BOARD_BOOT_HEADER_VERSION := 4
+BOARD_MKBOOTIMG_ARGS := --header_version $(BOARD_BOOT_HEADER_VERSION)
+# Non-A/B device with dedicated recovery — not recovery-as-boot.
+BOARD_USES_RECOVERY_AS_BOOT :=
+# Kernel is external to the image flow (limine loads it); recovery ramdisk
+# is what we actually harvest — exclude kernel from the recovery image.
+BOARD_EXCLUDE_KERNEL_FROM_RECOVERY_IMAGE := true
+
 # --- OrangeFox recovery ---------------------------------------------------
 # Used only by the standalone fox workspace (twrp_j313 product); ignored by
 # the AOSP product. See docs/boot/recovery.md.
@@ -66,12 +81,19 @@ TARGET_RECOVERY_FSTAB := device/apple/m1/j313/recovery/recovery.fstab
 TARGET_OTA_ASSERT_DEVICE := j313
 TARGET_BOARD_INFO_FILE := device/apple/m1/j313/board-info.txt
 
+# Route the recovery binary's stdout/stderr into kmsg — SIGABRT reasons are
+# otherwise invisible. sed-based patch of the stock service definition at
+# image assembly time (same mechanism reference trees use for rc edits).
+BOARD_RECOVERY_IMAGE_PREPARE += mv $(TARGET_RECOVERY_ROOT_OUT)/system/bin/recovery $(TARGET_RECOVERY_ROOT_OUT)/system/bin/recovery.real; cp -f $(TARGET_RECOVERY_ROOT_OUT)/system/bin/recovery-wrapper.sh $(TARGET_RECOVERY_ROOT_OUT)/system/bin/recovery; chmod 755 $(TARGET_RECOVERY_ROOT_OUT)/system/bin/recovery; cat $(TARGET_RECOVERY_ROOT_OUT)/foxlog.rc >> $(TARGET_RECOVERY_ROOT_OUT)/init.recovery.service.rc;
+
 # Display: DCP backlight node verified against the pinned kernel driver
 # (dcp_backlight.c registers "apple-dcp-bl").
 TW_BRIGHTNESS_PATH := "/sys/class/backlight/apple-dcp-bl/brightness"
 TW_MAX_BRIGHTNESS := 255
 TW_DEFAULT_BRIGHTNESS := 180
 TW_THEME := landscape_hdpi        # laptop panel — landscape UI
+# simpledrm on limine chain is XRGB8888-only; RGB565 drmModeAddFB2 fails -EINVAL (SIGABRT)
+TARGET_RECOVERY_PIXEL_FORMAT := "RGBX_8888"
 TW_FRAMERATE := 60
 
 # Battery: no health HAL inside recovery — read macsmc-power sysfs directly.

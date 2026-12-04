@@ -111,3 +111,7 @@ TW_INCLUDE_CRYPTO := false
 # OrangeFox metadata
 OF_MAINTAINER := Evolution X
 TW_DEVICE_VERSION := 1
+
+# opt into the USB storage UI (orangefox.mk disables it by default) —
+# kernel usb host chain is working; the mount page should expose usb-otg
+OF_ENABLE_USB_STORAGE := 1
